@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitQuest - 运动冒险，从这里开始</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127939;</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 加载动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">&#127939;</div>
+    <div class="splash-title">FitQuest</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <!-- 1. 顶部导航栏 -->
+  <header class="top-bar">
+    <span class="logo">FitQuest</span>
+    <div class="top-user" id="topUser">
+      <span class="top-avatar">&#128170;</span>
+      <span class="top-level" id="topLevel">Lv.1</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- 首页 -->
+    <section class="page active" id="page-home">
+
+      <!-- 2. 角色卡片 -->
+      <div class="hero-card">
+        <div class="hero-avatar" id="heroAvatar">&#129464;</div>
+        <div class="hero-meta">
+          <h2 class="hero-name" id="heroName">冒险者</h2>
+          <span class="hero-title" id="heroTitle">初出茅庐</span>
+        </div>
+        <div class="hero-level">
+          <span class="lv-badge" id="lvBadge">Lv.1</span>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-fill" id="xpBarFill"></div>
+          </div>
+          <span class="xp-label" id="xpLabel">0 / 100 XP</span>
+        </div>
+      </div>
+
+      <!-- 3. 今日任务 -->
+      <h3 class="section-heading">今日任务</h3>
+      <div class="quest-list" id="questList">
+
+        <div class="quest-card" data-quest="walk">
+          <div class="quest-header">
+            <span class="quest-icon">&#128095;</span>
+            <div class="quest-info">
+              <h4>步行 5000 步</h4>
+              <span class="quest-reward">+50 EXP</span>
+            </div>
+            <button class="btn-check" aria-label="完成任务">
+              <svg viewBox="0 0 24 24" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="quest-progress-bar">
+            <div class="quest-progress-fill" id="progressWalk"></div>
+          </div>
+          <span class="quest-progress-text" id="textWalk">0 / 5000 步</span>
+        </div>
+
+        <div class="quest-card" data-quest="exercise">
+          <div class="quest-header">
+            <span class="quest-icon">&#9201;</span>
+            <div class="quest-info">
+              <h4>运动 30 分钟</h4>
+              <span class="quest-reward">+50 EXP</span>
+            </div>
+            <button class="btn-check" aria-label="完成任务">
+              <svg viewBox="0 0 24 24" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="quest-progress-bar">
+            <div class="quest-progress-fill" id="progressExercise"></div>
+          </div>
+          <span class="quest-progress-text" id="textExercise">0 / 30 分钟</span>
+        </div>
+
+        <div class="quest-card" data-quest="calorie">
+          <div class="quest-header">
+            <span class="quest-icon">&#128293;</span>
+            <div class="quest-info">
+              <h4>消耗 300 卡路里</h4>
+              <span class="quest-reward">+50 EXP</span>
+            </div>
+            <button class="btn-check" aria-label="完成任务">
+              <svg viewBox="0 0 24 24" class="check-icon"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="quest-progress-bar">
+            <div class="quest-progress-fill" id="progressCalorie"></div>
+          </div>
+          <span class="quest-progress-text" id="textCalorie">0 / 300 卡路里</span>
+        </div>
+
+      </div>
+
+      <!-- 4. 快速操作按钮 -->
+      <div class="quick-actions">
+        <button class="btn-action btn-start" id="btnStart">
+          <span class="btn-action-icon">&#9654;</span>
+          开始运动
+        </button>
+        <div class="btn-action-group">
+          <button class="btn-action btn-secondary" id="btnAchievement">
+            <span class="btn-action-icon">&#127942;</span>
+            查看成就
+          </button>
+          <button class="btn-action btn-secondary" id="btnPK">
+            <span class="btn-action-icon">&#9876;</span>
+            好友 PK
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" id="page-profile">
+      <h3 class="section-heading">我的</h3>
+      <div class="profile-card">
+        <label for="inputName">冒险者名称</label>
+        <input type="text" id="inputName" placeholder="输入你的名字" maxlength="20">
+        <label for="selectClass">职业</label>
+        <select id="selectClass">
+          <option value="战士">战士 - 力量型</option>
+          <option value="游侠">游侠 - 敏捷型</option>
+          <option value="贤者">贤者 - 平衡型</option>
+        </select>
+        <button class="btn-primary" id="btnSaveProfile">保存档案</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. 底部导航栏 -->
+  <nav class="bottom-bar">
+    <button class="tab active" data-tab="home">
+      <svg viewBox="0 0 24 24" class="tab-icon"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
+      <span>首页</span>
+    </button>
+    <a class="tab" href="character.html">
+      <svg viewBox="0 0 24 24" class="tab-icon"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 3a4 4 0 110 8 4 4 0 010-8z"/></svg>
+      <span>角色</span>
+    </a>
+    <a class="tab" href="social.html">
+      <svg viewBox="0 0 24 24" class="tab-icon"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>社交</span>
+    </a>
+    <a class="tab" href="data.html">
+      <svg viewBox="0 0 24 24" class="tab-icon"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>数据</span>
+    </a>
+    <button class="tab" data-tab="profile">
+      <svg viewBox="0 0 24 24" class="tab-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- 任务完成弹窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-icon" id="modalIcon">&#127881;</div>
+      <h3 class="modal-title" id="modalTitle">任务完成！</h3>
+      <p class="modal-body" id="modalBody">+50 EXP</p>
+      <button class="btn-primary" id="btnCloseModal">继续冒险</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitQuest - 运动数据</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127939;</text></svg>">
+</head>
+<body>
+
+  <!-- 加载动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">&#127939;</div>
+    <div class="splash-title">FitQuest</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <header class="top-bar">
+    <a href="index.html" class="back-link">&larr;</a>
+    <span class="logo">运动数据</span>
+    <div class="top-user">
+      <span class="top-level" id="topLevel">Lv.1</span>
+    </div>
+  </header>
+
+  <main class="content data-page">
+
+    <!-- 1. 本周概览 -->
+    <section class="weekly-card">
+      <div class="weekly-header">
+        <h3>本周概览</h3>
+        <span class="weekly-range" id="weeklyRange">5/4 - 5/10</span>
+      </div>
+      <div class="weekly-grid">
+        <div class="weekly-stat">
+          <span class="weekly-icon">&#128095;</span>
+          <span class="weekly-value" id="weekSteps">0</span>
+          <span class="weekly-label">步数</span>
+          <span class="weekly-delta positive" id="weekStepsDelta">↑ 15%</span>
+        </div>
+        <div class="weekly-stat">
+          <span class="weekly-icon">&#9201;</span>
+          <span class="weekly-value" id="weekMinutes">0</span>
+          <span class="weekly-label">运动时长</span>
+          <span class="weekly-delta positive" id="weekMinutesDelta">↑ 8%</span>
+        </div>
+        <div class="weekly-stat">
+          <span class="weekly-icon">&#128293;</span>
+          <span class="weekly-value" id="weekCalories">0</span>
+          <span class="weekly-label">卡路里</span>
+          <span class="weekly-delta positive" id="weekCaloriesDelta">↑ 12%</span>
+        </div>
+        <div class="weekly-stat">
+          <span class="weekly-icon">&#9989;</span>
+          <span class="weekly-value" id="weekQuests">0</span>
+          <span class="weekly-label">完成任务</span>
+          <span class="weekly-delta" id="weekQuestsDelta"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 运动日历热力图 -->
+    <section class="heatmap-section">
+      <h3 class="section-heading">运动日历</h3>
+      <div class="heatmap-wrap">
+        <div class="heatmap-labels" id="heatmapLabels"></div>
+        <div class="heatmap-scroll">
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </div>
+      <div class="heatmap-legend">
+        <span class="heatmap-legend-label">少</span>
+        <div class="heatmap-legend-cell level-0"></div>
+        <div class="heatmap-legend-cell level-1"></div>
+        <div class="heatmap-legend-cell level-2"></div>
+        <div class="heatmap-legend-cell level-3"></div>
+        <div class="heatmap-legend-cell level-4"></div>
+        <span class="heatmap-legend-label">多</span>
+      </div>
+      <div class="heatmap-tooltip" id="heatmapTooltip"></div>
+    </section>
+
+    <!-- 3. 趋势图表 -->
+    <section class="chart-section">
+      <h3 class="section-heading">近 7 天步数趋势</h3>
+      <div class="chart-card">
+        <canvas id="stepChart" width="400" height="200"></canvas>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h3 class="section-heading">近 30 天运动时长</h3>
+      <div class="chart-card">
+        <canvas id="barChart" width="400" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- 4. 身体数据记录 -->
+    <section class="body-section">
+      <h3 class="section-heading">身体数据</h3>
+      <div class="body-card">
+        <div class="body-chart-header">
+          <div class="body-chart-tabs">
+            <button class="body-tab active" data-metric="weight">体重 (kg)</button>
+            <button class="body-tab" data-metric="fat">体脂率 (%)</button>
+          </div>
+          <button class="btn-add-body" id="btnAddBody">+ 记录</button>
+        </div>
+        <div class="body-chart-wrap">
+          <canvas id="bodyChart" width="400" height="180"></canvas>
+        </div>
+        <div class="body-latest">
+          <span class="body-latest-label" id="bodyLatestLabel">当前体重</span>
+          <span class="body-latest-value" id="bodyLatestValue">--</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 添加身体数据弹窗 -->
+  <div class="modal-overlay" id="bodyModal">
+    <div class="modal-card">
+      <h3 class="modal-title">记录身体数据</h3>
+      <div class="body-input-group">
+        <label for="inputWeight">体重 (kg)</label>
+        <input type="number" id="inputWeight" placeholder="65.0" step="0.1" min="20" max="300">
+      </div>
+      <div class="body-input-group">
+        <label for="inputFat">体脂率 (%)</label>
+        <input type="number" id="inputFat" placeholder="20.0" step="0.1" min="1" max="60">
+      </div>
+      <div class="modal-btn-row">
+        <button class="btn-cancel" id="btnCancelBody">取消</button>
+        <button class="btn-primary" id="btnSaveBody">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="data.js"></script>
+</body>
+</html>

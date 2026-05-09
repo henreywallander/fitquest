@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitQuest - 成就</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127939;</text></svg>">
+</head>
+<body>
+
+  <!-- 加载动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">&#127939;</div>
+    <div class="splash-title">FitQuest</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <header class="top-bar">
+    <a href="index.html" class="back-link">&larr;</a>
+    <span class="logo">成就殿堂</span>
+    <div class="top-user">
+      <span class="top-level" id="topLevel">Lv.1</span>
+    </div>
+  </header>
+
+  <main class="content ach-page">
+
+    <!-- 1. 顶部统计 -->
+    <section class="ach-summary">
+      <div class="ach-ring-wrap">
+        <svg class="ach-ring" viewBox="0 0 120 120">
+          <circle class="ach-ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ach-ring-fill" id="achRingFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ach-ring-text">
+          <span class="ach-count" id="achCount">0</span>
+          <span class="ach-total" id="achTotal">/ 0</span>
+        </div>
+      </div>
+      <div class="ach-summary-info">
+        <div class="ach-points">
+          <span class="ach-points-value" id="achPoints">0</span>
+          <span class="ach-points-label">成就点数</span>
+        </div>
+        <div class="ach-rarity-bars" id="achRarityBars"></div>
+      </div>
+    </section>
+
+    <!-- 2. 赛季信息 -->
+    <section class="season-card">
+      <div class="season-header">
+        <span class="season-icon">&#127942;</span>
+        <div class="season-title">
+          <h3 id="seasonName">2026年5月赛季</h3>
+          <span class="season-end" id="seasonEnd">剩余 22 天</span>
+        </div>
+      </div>
+      <div class="season-rank">
+        <span class="season-badge" id="seasonBadge">&#127941; 白银 III</span>
+        <div class="season-progress">
+          <div class="season-progress-bar">
+            <div class="season-progress-fill" id="seasonProgressFill"></div>
+          </div>
+          <span class="season-progress-text" id="seasonProgressText">距下一段位还需 500 EXP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 徽章分类 Tab -->
+    <div class="ach-tabs">
+      <button class="ach-tab active" data-rarity="all">全部</button>
+      <button class="ach-tab" data-rarity="starter">&#129353; 入门</button>
+      <button class="ach-tab" data-rarity="advanced">&#129352; 进阶</button>
+      <button class="ach-tab" data-rarity="master">&#129351; 大师</button>
+      <button class="ach-tab" data-rarity="rare">&#128142; 稀有</button>
+      <button class="ach-tab" data-rarity="hidden">&#127775; 隐藏</button>
+    </div>
+
+    <!-- 4. 徽章网格 -->
+    <div class="ach-grid" id="achGrid"></div>
+
+  </main>
+
+  <!-- 徽章详情弹窗 -->
+  <div class="modal-overlay" id="badgeDetailModal">
+    <div class="modal-card modal-badge-detail">
+      <div class="modal-badge-icon" id="modalBadgeIcon"></div>
+      <h3 class="modal-title" id="modalBadgeName"></h3>
+      <p class="modal-body" id="modalBadgeDesc"></p>
+      <div class="modal-badge-rarity" id="modalBadgeRarity"></div>
+      <div class="modal-badge-progress">
+        <div class="modal-badge-progress-bar">
+          <div class="modal-badge-progress-fill" id="modalBadgeProgressFill"></div>
+        </div>
+        <span class="modal-badge-progress-text" id="modalBadgeProgressText"></span>
+      </div>
+      <div class="modal-badge-meta" id="modalBadgeMeta"></div>
+      <button class="btn-primary" id="btnCloseBadgeDetail">确定</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="achievements.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitQuest - 社交</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127939;</text></svg>">
+</head>
+<body>
+
+  <!-- 加载动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">&#127939;</div>
+    <div class="splash-title">FitQuest</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <header class="top-bar">
+    <a href="index.html" class="back-link">&larr;</a>
+    <span class="logo">社交中心</span>
+    <div class="top-user">
+      <span class="top-level" id="topLevel">Lv.1</span>
+    </div>
+  </header>
+
+  <main class="content social-page">
+
+    <!-- 快速操作 -->
+    <div class="social-actions">
+      <button class="btn-action btn-pk" id="btnPK">
+        <span>&#9876;</span> 发起 PK
+      </button>
+      <button class="btn-action btn-add-friend" id="btnAddFriend">
+        <span>&#128100;</span> 添加好友
+      </button>
+      <button class="btn-action btn-team" id="btnTeam">
+        <span>&#129309;</span> 创建组队
+      </button>
+    </div>
+
+    <!-- Tab 切换 -->
+    <div class="social-tabs">
+      <button class="social-tab active" data-board="friend">好友榜</button>
+      <button class="social-tab" data-board="class">班级榜</button>
+      <button class="social-tab" data-board="school">全校榜</button>
+    </div>
+
+    <!-- 排行榜 -->
+    <section class="leaderboard" id="leaderboard">
+      <div class="leaderboard-list" id="leaderboardList"></div>
+    </section>
+
+    <!-- 好友动态流 -->
+    <section class="feed-section">
+      <h3 class="section-heading">好友动态</h3>
+      <div class="feed-list" id="feedList"></div>
+    </section>
+
+  </main>
+
+  <!-- PK 弹窗 -->
+  <div class="modal-overlay" id="pkModal">
+    <div class="modal-card">
+      <div class="modal-icon">&#9876;</div>
+      <h3 class="modal-title">发起 PK</h3>
+      <p class="modal-body">选择一位好友进行运动 PK！</p>
+      <div class="pk-list" id="pkList"></div>
+      <button class="btn-primary" id="btnClosePK">取消</button>
+    </div>
+  </div>
+
+  <!-- 通用提示弹窗 -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-icon" id="infoModalIcon"></div>
+      <h3 class="modal-title" id="infoModalTitle"></h3>
+      <p class="modal-body" id="infoModalBody"></p>
+      <button class="btn-primary" id="btnCloseInfo">确定</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="social.js"></script>
+</body>
+</html>

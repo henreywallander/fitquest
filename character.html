@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitQuest - 角色</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127939;</text></svg>">
+</head>
+<body>
+
+  <!-- 加载动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">&#127939;</div>
+    <div class="splash-title">FitQuest</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <!-- 顶部栏 -->
+  <header class="top-bar">
+    <a href="index.html" class="back-link">&larr;</a>
+    <span class="logo">角色档案</span>
+    <div class="top-user">
+      <span class="top-level" id="topLevel">Lv.1</span>
+    </div>
+  </header>
+
+  <main class="content char-page">
+
+    <!-- 1. 角色展示区 -->
+    <section class="char-showcase">
+      <div class="char-avatar-ring" id="levelUpRing">
+        <div class="char-avatar-lg" id="charAvatarLg">&#129464;</div>
+      </div>
+      <h2 class="char-name" id="charName">冒险者</h2>
+      <span class="char-title-badge" id="charTitleBadge">初出茅庐</span>
+
+      <div class="char-xp-row">
+        <span class="lv-badge" id="charLv">Lv.1</span>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-fill" id="charXpFill"></div>
+        </div>
+        <span class="xp-label" id="charXpLabel">0 / 100 XP</span>
+      </div>
+      <span class="char-xp-next" id="charXpNext">距下一级还需 100 经验</span>
+
+      <!-- 装备槽位 -->
+      <div class="equip-slots">
+        <button class="equip-slot" data-slot="head" id="slotHead">
+          <span class="equip-icon">&#127913;</span>
+          <span class="equip-label">头部</span>
+          <span class="equip-name" id="equipHeadName">未装备</span>
+        </button>
+        <button class="equip-slot" data-slot="body" id="slotBody">
+          <span class="equip-icon">&#128085;</span>
+          <span class="equip-label">身体</span>
+          <span class="equip-name" id="equipBodyName">未装备</span>
+        </button>
+        <button class="equip-slot" data-slot="weapon" id="slotWeapon">
+          <span class="equip-icon">&#9876;</span>
+          <span class="equip-label">武器</span>
+          <span class="equip-name" id="equipWeaponName">未装备</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 属性面板 -->
+    <section class="char-stats">
+      <h3 class="section-heading">属性面板</h3>
+      <div class="stat-grid stat-grid-4">
+        <div class="stat-card">
+          <span class="stat-icon">&#9201;</span>
+          <span class="stat-value" id="statMinutes">0</span>
+          <span class="stat-label">运动分钟</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">&#128095;</span>
+          <span class="stat-value" id="statSteps">0</span>
+          <span class="stat-label">累计步数</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">&#128293;</span>
+          <span class="stat-value" id="statCalories">0</span>
+          <span class="stat-label">消耗卡路里</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">&#128293;</span>
+          <span class="stat-value" id="statStreak">0</span>
+          <span class="stat-label">连续天数</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 成就墙 -->
+    <section class="char-badges">
+      <h3 class="section-heading">成就墙</h3>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <!-- 4. 称号列表 -->
+    <section class="char-titles">
+      <h3 class="section-heading">称号列表</h3>
+      <div class="title-list" id="titleList"></div>
+    </section>
+
+  </main>
+
+  <!-- 装备选择弹窗 -->
+  <div class="modal-overlay" id="equipModal">
+    <div class="modal-card modal-equip">
+      <h3 class="modal-title" id="equipModalTitle">选择装备</h3>
+      <div class="equip-options" id="equipOptions"></div>
+      <button class="btn-primary" id="btnCloseEquip">关闭</button>
+    </div>
+  </div>
+
+  <!-- 成就详情弹窗 -->
+  <div class="modal-overlay" id="badgeModal">
+    <div class="modal-card">
+      <div class="modal-icon" id="badgeModalIcon"></div>
+      <h3 class="modal-title" id="badgeModalTitle"></h3>
+      <p class="modal-body" id="badgeModalBody"></p>
+      <span class="badge-modal-status" id="badgeModalStatus"></span>
+      <button class="btn-primary" id="btnCloseBadge">确定</button>
+    </div>
+  </div>
+
+  <!-- 升级动画覆盖层 -->
+  <div class="levelup-overlay" id="levelupOverlay">
+    <div class="levelup-content">
+      <div class="levelup-star">&#127775;</div>
+      <h2 class="levelup-text">LEVEL UP!</h2>
+      <p class="levelup-lv" id="levelupLv">Lv.2</p>
+      <p class="levelup-title" id="levelupTitle"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="character.js"></script>
+</body>
+</html>
